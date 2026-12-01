@@ -1,4 +1,5 @@
 .folio {
+  overflow: clip;
   min-height: 100svh;
   padding: var(--header-safe-space) clamp(16px, 3vw, 36px) 64px;
   display: flex;
@@ -54,38 +55,46 @@
   width: 50%;
   height: 100%;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .folio-leaf-next { left: 50%; transform-origin: left center; }
 .folio-leaf-previous { left: 0; transform-origin: right center; }
 
-.folio-leaf img {
+.folio-leaf-front,
+.folio-leaf-back {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   background: white;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   box-shadow: 0 0 18px rgb(0 0 0 / .08);
 }
 
-.folio-leaf-back { transform: rotateY(180deg); }
+.folio-leaf-front { transform: translateZ(1px); }
+.folio-leaf-back { transform: rotateY(180deg) translateZ(1px); }
 
-.folio-leaf::before,
-.folio-leaf::after {
+.folio-leaf img {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+}
+
+.folio-leaf-front::after,
+.folio-leaf-back::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(var(--shade-direction, 90deg), rgb(0 0 0 / .18), rgb(0 0 0 / .045) 28%, transparent 65%);
-  backface-visibility: hidden;
   pointer-events: none;
   animation: folio-page-shade 620ms ease-in-out both;
 }
 
-.folio-leaf::before { transform: translateZ(.5px); }
-.folio-leaf::after { transform: rotateY(180deg) translateZ(.5px); --shade-direction: 270deg; }
-.folio-leaf-previous::before { --shade-direction: 270deg; }
-.folio-leaf-previous::after { --shade-direction: 90deg; }
+.folio-leaf-back::after { --shade-direction: 270deg; }
+.folio-leaf-previous .folio-leaf-front::after { --shade-direction: 270deg; }
+.folio-leaf-previous .folio-leaf-back::after { --shade-direction: 90deg; }
 
 @keyframes folio-page-shade {
   0%, 100% { opacity: 0; }
