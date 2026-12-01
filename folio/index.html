@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio — Henley Mingda</title>
+  <meta name="description" content="Henley Mingda's selection of architectural works, 2023–2026.">
+  <link rel="canonical" href="https://mingdaliu.com/folio/">
+  <link rel="stylesheet" href="../styles.css?v=henley-2.065">
+  <link rel="stylesheet" href="folio.css?v=6">
+  <script src="../favicon.js?v=2.063" defer></script>
+  <script src="folio.js?v=4" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="mark-row" aria-label="Primary navigation">
+      <a class="mark" href="../index.html" aria-label="Henley Mingda home">50</a><span aria-hidden="true">/</span><a class="mark" href="../info.html" data-marker-left aria-label="Fact page">(fact)</a>
+    </nav>
+  </header>
+  <main class="folio" aria-label="Folio">
+    <div class="folio-book" aria-label="Portfolio pages" aria-busy="false">
+      <div class="folio-pages" id="folio-pages">
+        <img src="../assets/folio/01.webp" width="1556" height="2200" alt="Portfolio front cover" data-side="right" fetchpriority="high">
+      </div>
+      <button class="folio-turn folio-turn-left" type="button" aria-label="Previous spread" disabled></button>
+      <button class="folio-turn folio-turn-right" type="button" aria-label="Next spread"></button>
+    </div>
+    <nav class="folio-controls" aria-label="Portfolio navigation">
+      <button id="previous" type="button" disabled>Previous</button>
+      <span id="folio-position" aria-live="polite" aria-atomic="true">Front cover · 1 / 54</span>
+      <button id="next" type="button">Next</button>
+    </nav>
+    <p id="folio-error" role="alert" hidden>Unable to load these pages. Please try again.</p>
+    <noscript><p>Enable JavaScript to turn the portfolio pages.</p></noscript>
+  </main>
+  <a class="folio-download" href="../Henley_Portfolio_mail@mingdaliu.com.pdf" download="Henley_Portfolio_mail@mingdaliu.com.pdf">to download mingda's folio</a>
+</body>
+</html>
