@@ -14,7 +14,7 @@
   let request = 0;
   let turning = false;
 
-  const pageUrl = number => `../assets/folio/${String(number).padStart(2, '0')}.webp?v=20261201-56`;
+  const pageUrl = number => `../assets/folio/${String(number).padStart(2, '0')}.webp?v=20261207-56`;
   const pageAlt = number => number === 1 ? 'Portfolio front cover' : number === total ? 'Portfolio back cover' : `Portfolio page ${number}`;
   const readyPages = new Map();
 
