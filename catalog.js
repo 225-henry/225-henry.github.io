@@ -61,6 +61,11 @@ window.portfolioGroups = [
     range: ["090", "094"],
     homeMin: 5,
     title: "A Cliché Love Story/ Tutor: Chris L. Smith/ Thesis Studio/ Sem 2 2026/ University of Sydney"
+  },
+  {
+    slug: "comp-now-now-beyond-the-classroom",
+    range: ["095", "100"],
+    title: "Comp NOW NOW: Beyond the Classroom/ Collaborated with Toshio Ozaki/ Winter 2025"
   }
 ];
 
